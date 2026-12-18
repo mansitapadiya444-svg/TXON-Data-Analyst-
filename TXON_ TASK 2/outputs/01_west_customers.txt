@@ -1,0 +1,22 @@
+-- Customers in the West region
+
+SELECT customer_id, customer_name, city, signup_date
+FROM customers
+WHERE region = 'West'
+ORDER BY customer_name
+LIMIT 10;
+
+customer_id | customer_name | city      | signup_date
+------------+---------------+-----------+------------
+11          | Aarav Verma   | Pune      | 2025-09-08 
+30          | Amit Joshi    | Mumbai    | 2025-02-02 
+31          | Ananya Chopra | Mumbai    | 2025-03-23 
+23          | Arun Shetty   | Mumbai    | 2025-02-17 
+20          | Deepak Reddy  | Pune      | 2025-04-03 
+38          | Divya Shetty  | Pune      | 2025-10-02 
+48          | Ishita Bose   | Pune      | 2025-10-02 
+4           | Kabir Das     | Ahmedabad | 2025-11-10 
+26          | Neha Shetty   | Ahmedabad | 2025-08-14 
+13          | Nikhil Kapoor | Ahmedabad | 2025-01-06 
+
+(10 rows)

@@ -1,0 +1,20 @@
+-- Products priced at 1000 or more
+
+SELECT product_name, category, unit_price
+FROM products
+WHERE unit_price >= 1000
+ORDER BY unit_price DESC
+LIMIT 8;
+
+product_name      | category    | unit_price
+------------------+-------------+-----------
+Office Chair      | Furniture   | 5499      
+Study Table       | Furniture   | 4299      
+Bookshelf         | Furniture   | 3199      
+Sports Shoes      | Clothing    | 1999      
+Bluetooth Speaker | Electronics | 1899      
+Shoe Rack         | Furniture   | 1599      
+Power Bank        | Electronics | 1499      
+Laptop Stand      | Electronics | 1299      
+
+(8 rows)

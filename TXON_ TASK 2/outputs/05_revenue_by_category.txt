@@ -1,0 +1,20 @@
+-- Category revenue above 50000, cancelled orders left out
+
+SELECT p.category,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS revenue,
+       ROUND(AVG(oi.quantity), 2) AS avg_quantity
+FROM order_items oi
+INNER JOIN products p ON p.product_id = oi.product_id
+INNER JOIN orders o ON o.order_id = oi.order_id
+WHERE o.status != 'Cancelled'
+GROUP BY p.category
+HAVING SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) > 50000
+ORDER BY revenue DESC;
+
+category    | revenue    | avg_quantity
+------------+------------+-------------
+Furniture   | 685,009.40 | 2.69        
+Electronics | 272,135.75 | 2.42        
+Clothing    | 156,167.95 | 2.30        
+
+(3 rows)

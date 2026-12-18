@@ -1,0 +1,26 @@
+-- Top buyers using an inner join
+
+SELECT c.customer_name,
+       c.region,
+       COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.quantity * oi.unit_price * (1 - oi.discount)), 2) AS total_spent
+FROM customers c
+INNER JOIN orders o ON o.customer_id = c.customer_id
+INNER JOIN order_items oi ON oi.order_id = o.order_id
+WHERE o.status != 'Cancelled'
+GROUP BY c.customer_id, c.customer_name, c.region
+ORDER BY total_spent DESC
+LIMIT 8;
+
+customer_name | region | orders | total_spent
+--------------+--------+--------+------------
+Aarav Mehta   | South  | 7      | 96,874.70  
+Aarav Mehta   | South  | 9      | 88,748.50  
+Sanjay Sharma | West   | 6      | 61,212.55  
+Aarav Verma   | West   | 6      | 60,593.25  
+Pooja Reddy   | South  | 6      | 60,363.70  
+Nikhil Kapoor | West   | 6      | 58,121.30  
+Lakshmi Patel | South  | 8      | 56,717.55  
+Ananya Chopra | West   | 7      | 56,017.15  
+
+(8 rows)

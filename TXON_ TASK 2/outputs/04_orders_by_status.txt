@@ -1,0 +1,15 @@
+-- How many orders in each status
+
+SELECT status, COUNT(*) AS order_count
+FROM orders
+GROUP BY status
+ORDER BY order_count DESC;
+
+status    | order_count
+----------+------------
+Delivered | 127        
+Shipped   | 24         
+Cancelled | 20         
+Returned  | 9          
+
+(4 rows)

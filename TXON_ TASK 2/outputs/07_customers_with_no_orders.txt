@@ -1,0 +1,18 @@
+-- Customers who never placed an order (left join)
+
+SELECT c.customer_name, c.city, c.region
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.customer_id
+WHERE o.order_id IS NULL
+ORDER BY c.customer_name;
+
+customer_name  | city     | region
+---------------+----------+-------
+Amit Singh     | Kochi    | South 
+Ishita Bose    | Pune     | West  
+Kiran Verma    | Kochi    | South 
+Manish Agarwal | Delhi    | North 
+Priya Patel    | Pune     | West  
+Sanjay Patel   | Guwahati | East  
+
+(6 rows)
